@@ -1,0 +1,9 @@
+{
+  "name": "GoldPulse Scalper Pro",
+  "short_name": "GoldPulse",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1422",
+  "theme_color": "#0b1422",
+  "orientation": "portrait"
+}

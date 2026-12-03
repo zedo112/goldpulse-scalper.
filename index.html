@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1422"><link rel="manifest" href="manifest.webmanifest"><title>GoldPulse Scalper Pro</title>
+<style>
+:root{--bg:#0b1422;--card:#142238;--line:#293e59;--txt:#eef5ff;--muted:#93a8c2;--blue:#3c8df5;--green:#25c28e;--red:#f16e78;--gold:#f2bd5b}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#09121f,#101e32);color:var(--txt);font:14px system-ui,Arial}main{max-width:760px;margin:auto;padding:14px}.head,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.head{margin-bottom:13px}.brand{display:flex;gap:10px;align-items:center}.logo{height:42px;width:42px;border-radius:13px;background:linear-gradient(135deg,#347ff0,#20bd8c);display:grid;place-items:center;font-weight:900}.brand h1{font-size:17px;margin:0}.sub,small,.muted{color:var(--muted)}.sub{font-size:11px}.tag{font-size:10px;border:1px solid #346b5b;color:#70e0b8;background:#12362e;padding:7px 9px;border-radius:18px;font-weight:800}.status{background:#132c47;border:1px solid #294c70;padding:10px 12px;border-radius:11px;margin-bottom:12px;color:#b6d8ff;font-weight:700}.card{background:linear-gradient(145deg,#16263c,#111e30);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px}.card h2{font-size:14px;margin:0 0 12px}.grid,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric,.stat{background:#0b192a;border:1px solid #263b55;border-radius:10px;padding:10px}.metric label,.stat label{font-size:10px;color:var(--muted);display:block;margin-bottom:5px}.metric b{font-size:17px}.stat b{font-size:15px}.chart{height:180px;background:#0a1726;border:1px solid #253a53;border-radius:10px;margin-top:10px}.chart canvas{width:100%;height:100%}.modes,.buttons,.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode{border:1px solid #3a506c;background:#15263c;color:#d9e6f7;border-radius:10px;padding:11px 6px;font-weight:800}.mode small{display:block;font-size:10px;font-weight:400;margin-top:3px}.mode.active{background:#183f70;border-color:#4c9cff;color:white}.btn{border:0;border-radius:10px;padding:12px 10px;background:var(--blue);color:white;font-weight:800}.green{background:#168c6b}.red{background:#a83f4b}.gray{background:#293e58}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.field input,.field select{width:100%;background:#0b1929;color:white;border:1px solid #344d69;border-radius:9px;padding:10px;font-size:14px}.brokerstate{background:#0b1929;border:1px solid #263b55;padding:11px;border-radius:10px;margin:10px 0}.pill{font-size:10px;color:#f3c66d;background:#3b301c;padding:5px 8px;border-radius:20px}.notice{background:#2c2619;border:1px solid #5d4b2b;color:#f1d9a6;padding:10px;border-radius:9px;font-size:11px;line-height:1.45;margin-top:10px}.tablebox{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #283c55}th{color:var(--muted)}.pos{color:var(--green)}.neg{color:var(--red)}footer{text-align:center;color:#71869e;font-size:10px;padding:10px}@media(min-width:600px){main{padding:22px}.modes{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><main>
+<header class="head"><div class="brand"><div class="logo">GP</div><div><h1>GoldPulse Scalper Pro</h1><div class="sub">XAUUSD • MOBILE TRADING WORKSPACE</div></div></div><span class="tag">DEMO SAFE MODE</span></header>
+<div class="status"><span id="state">● SIMULATOR STOPPED</span><span id="clock">--:--:--</span></div>
+<section class="card"><div class="row"><h2>⚡ Market Monitor</h2><small>Synthetic demo feed</small></div><div class="grid"><div class="metric"><label>XAUUSD PRICE</label><b id="price">2,650.00</b></div><div class="metric"><label>SPREAD</label><b>0.30</b></div><div class="metric"><label>SESSION CHANGE</label><b id="change" class="pos">+0.00</b></div></div><div class="chart"><canvas id="chart" width="720" height="210"></canvas></div><div class="row"><small>Illustrative 1-minute candles</small><small id="signal">Signal: waiting</small></div></section>
+<section class="card"><h2>🔌 Optional Broker Connection</h2><div class="row"><span class="muted">Connection status</span><span class="pill" id="brokerStatus">NOT CONNECTED</span></div><div class="brokerstate"><div class="row"><b id="brokerName">Standalone simulator</b><small id="brokerMode">No broker selected</small></div><p class="muted" id="brokerDesc" style="font-size:11px;line-height:1.4">The app works independently. Broker integration can be added through a secure server-side adapter.</p></div><div class="fields"><div class="field"><label>Broker option</label><select id="broker"><option value="none">No broker (standalone)</option><option value="mt5">MetaTrader 5 bridge</option><option value="exness">Exness via MT5</option><option value="other">Other broker API</option></select></div><div class="field"><label>Account environment</label><select id="environment"><option>Demo / Paper</option><option>Read-only account data</option></select></div></div><div class="buttons" style="margin-top:10px"><button class="btn" id="connect">Check integration</button><button class="btn gray" id="disconnect">Disconnect</button></div><div class="notice">Broker selection is an integration placeholder only. No credentials are collected, no broker session is opened, and live order placement is disabled.</div></section>
+
+<section class="card" id="remoteMt5Card">
+  <div class="row"><h2>📡 Remote MT5 Demo Feed</h2><span class="pill" id="remoteStatus">DISCONNECTED</span></div>
+  <p class="muted" style="font-size:11px;line-height:1.45">Android-only mode: this phone cannot host the desktop MT5 bridge. Connect to a private HTTPS GoldPulse backend receiving snapshots from a separate MT5 demo terminal. No orders can be sent.</p>
+  <div class="fields">
+    <div class="field" style="grid-column:1/-1"><label>GoldPulse backend URL</label><input id="apiUrl" type="url" placeholder="https://your-private-api.example"></div>
+    <div class="field" style="grid-column:1/-1"><label>Read-only access token</label><input id="readToken" type="password" autocomplete="off" placeholder="Enter read-only token (not saved)"></div>
+  </div>
+  <div class="buttons" style="margin-top:10px"><button class="btn" id="remoteConnect">Connect feed</button><button class="btn gray" id="remoteDisconnect">Disconnect</button></div>
+  <div class="grid" style="margin-top:10px">
+    <div class="metric"><label>MT5 BID</label><b id="mt5Bid">—</b></div>
+    <div class="metric"><label>MT5 ASK</label><b id="mt5Ask">—</b></div>
+    <div class="metric"><label>SPREAD (POINTS)</label><b id="mt5Spread">—</b></div>
+    <div class="metric"><label>DEMO BALANCE</label><b id="mt5Balance">—</b></div>
+    <div class="metric"><label>DEMO EQUITY</label><b id="mt5Equity">—</b></div>
+    <div class="metric"><label>FLOATING P/L</label><b id="mt5Profit">—</b></div>
+  </div>
+  <div class="row" style="margin-top:10px"><small id="mt5Broker">Broker: not connected</small><small id="mt5Updated">No snapshot</small></div>
+  <div class="tablebox" style="margin-top:8px"><table><thead><tr><th>MT5 POSITION</th><th>VOLUME</th><th>OPEN</th><th>CURRENT</th><th>FLOAT P/L</th></tr></thead><tbody id="mt5Positions"><tr><td colspan="5">No MT5 data</td></tr></tbody></table></div>
+  <div class="notice">Security: use HTTPS and a private network/VPN or authenticated gateway. The read token is held in memory only and is cleared on disconnect or page reload. Do not expose this API publicly without proper user authentication.</div>
+</section>
+
+<section class="card"><h2>🎛️ Simulator Mode</h2><div class="modes"><button class="mode" data-mode="buy">BUY ONLY<small>Long-side simulation</small></button><button class="mode" data-mode="sell">SELL ONLY<small>Short-side simulation</small></button><button class="mode active" data-mode="both">BOTH SIDES<small>Either direction</small></button><button class="mode" data-mode="candle">AUTO CANDLE<small>Follow candle body</small></button></div><div class="buttons" style="margin-top:10px"><button class="btn green" id="start">▶ Start</button><button class="btn gray" id="pause" disabled>Ⅱ Pause</button><button class="btn red" id="stop">■ Stop & Close</button><button class="btn gray" id="reset">↻ Reset</button></div></section>
+<section class="card"><h2>📊 Demo Account</h2><div class="stats"><div class="stat"><label>Balance</label><b id="balance">$10,000.00</b></div><div class="stat"><label>Equity</label><b id="equity">$10,000.00</b></div><div class="stat"><label>Net P/L</label><b id="net">$0.00</b></div><div class="stat"><label>Win rate</label><b id="win">0%</b></div><div class="stat"><label>Closed trades</label><b id="closed">0</b></div><div class="stat"><label>Open trades</label><b id="opened">0</b></div></div></section>
+<section class="card"><h2>⚙️ Strategy & Risk Controls</h2><div class="fields"><div class="field"><label>Demo lot size</label><input id="lot" type="number" min=".01" max="1" step=".01" value=".05"></div><div class="field"><label>Stop loss (price units)</label><input id="sl" type="number" min=".5" value="3" step=".5"></div><div class="field"><label>Take profit (price units)</label><input id="tp" type="number" min=".5" value="5" step=".5"></div><div class="field"><label>Max open positions</label><select id="max"><option>1</option><option selected>3</option><option>5</option></select></div><div class="field"><label>Tick interval</label><select id="speed"><option value="2">2 seconds</option><option value="4" selected>4 seconds</option><option value="8">8 seconds</option></select></div><div class="field"><label>Auto-entry</label><select id="auto"><option value="yes">Enabled</option><option value="no">Disabled</option></select></div></div><p class="muted" style="font-size:11px">P/L is illustrative, not broker-accurate.</p></section>
+<section class="card"><h2>📍 Open Positions</h2><div class="tablebox"><table><thead><tr><th>Side</th><th>Entry</th><th>SL</th><th>TP</th><th>Floating P/L</th></tr></thead><tbody id="positions"><tr><td colspan="5">No open positions</td></tr></tbody></table></div></section>
+<section class="card"><h2>🧾 Trade History</h2><div class="tablebox"><table><thead><tr><th>Time</th><th>Side</th><th>Entry</th><th>Exit</th><th>Net P/L</th></tr></thead><tbody id="history"><tr><td colspan="5">No completed trades</td></tr></tbody></table></div></section>
+<footer>GoldPulse Scalper Pro • Demo environment • No live trading functionality</footer></main>
+<script>
+(()=>{const $=x=>document.getElementById(x),fmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});let price=2650,base=price,balance=10000,positions=[],history=[],candles=[],mode='both',timer=null,running=false,paused=false,tick=0,candle={open:price,high:price,low:price,close:price};for(let i=0;i<35;i++){let p=price+(Math.random()-.5)*3;candles.push({open:p,close:p+(Math.random()-.5)*2,high:p+1,low:p-1});}
+function brokerInfo(){let b=$('broker').value,env=$('environment').value,n={none:['Standalone simulator','No broker selected','The app runs without an external trading account.'],mt5:['MetaTrader 5 bridge','Adapter not configured','An authorized MT5 terminal-side bridge would be required.'],exness:['Exness via MT5','Adapter not configured','Exness access would need an authorized MT5 integration and broker permissions.'],other:['Other broker API','Custom adapter required','Integration depends on the broker’s official API and account permissions.']}[b];$('brokerName').textContent=n[0];$('brokerMode').textContent=env;$('brokerDesc').textContent=n[2];$('brokerStatus').textContent=b==='none'?'NOT CONNECTED':'NOT CONFIGURED';}
+function draw(){let c=$('chart'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);x.strokeStyle='#20344d';for(let j=1;j<5;j++){x.beginPath();x.moveTo(0,j*h/5);x.lineTo(w,j*h/5);x.stroke()}let a=candles.slice(-35),lo=Math.min(...a.map(z=>z.low),price)-1,hi=Math.max(...a.map(z=>z.high),price)+1,y=v=>h-((v-lo)/(hi-lo))*(h-18)-9,step=w/37;a.forEach((b,i)=>{let px=8+i*step,up=b.close>=b.open;x.strokeStyle=up?'#25c28e':'#f16e78';x.fillStyle=x.strokeStyle;x.beginPath();x.moveTo(px,y(b.high));x.lineTo(px,y(b.low));x.stroke();x.fillRect(px-step*.28,Math.min(y(b.open),y(b.close)),step*.56,Math.max(2,Math.abs(y(b.open)-y(b.close))))})}
+function render(){$('price').textContent=fmt(price);let ch=price-base;$('change').textContent=(ch>=0?'+':'')+fmt(ch);$('change').className=ch>=0?'pos':'neg';let fl=positions.reduce((a,p)=>a+(p.side==='BUY'?price-p.entry:p.entry-price)*p.lot*100,0);$('balance').textContent='$'+fmt(balance);$('equity').textContent='$'+fmt(balance+fl);$('net').textContent=(balance>=10000?'+':'')+'$'+fmt(balance-10000);$('win').textContent=(history.length?Math.round(history.filter(x=>x.pnl>0).length/history.length*100):0)+'%';$('closed').textContent=history.length;$('opened').textContent=positions.length;$('signal').textContent='Candle: '+(candle.close>candle.open?'bullish':candle.close<candle.open?'bearish':'neutral');$('positions').innerHTML=positions.map(p=>{let v=(p.side==='BUY'?price-p.entry:p.entry-price)*p.lot*100;return `<tr><td>${p.side}</td><td>${fmt(p.entry)}</td><td>${fmt(p.sl)}</td><td>${fmt(p.tp)}</td><td class="${v>=0?'pos':'neg'}">$${fmt(v)}</td></tr>`}).join('')||'<tr><td colspan="5">No open positions</td></tr>';$('history').innerHTML=history.slice(0,25).map(t=>`<tr><td>${t.time}</td><td>${t.side}</td><td>${fmt(t.entry)}</td><td>${fmt(t.exit)}</td><td class="${t.pnl>=0?'pos':'neg'}">$${fmt(t.pnl)}</td></tr>`).join('')||'<tr><td colspan="5">No completed trades</td></tr>';draw()}
+function close(p,exit){let pnl=(p.side==='BUY'?exit-p.entry:p.entry-exit)*p.lot*100;balance+=pnl;history.unshift({time:new Date().toLocaleTimeString(),side:p.side,entry:p.entry,exit,pnl});positions=positions.filter(q=>q!==p)}
+function step(){price=Math.max(2300,price+(Math.random()-.49)*1.7);tick++;candle.close=price;candle.high=Math.max(candle.high,price);candle.low=Math.min(candle.low,price);if(tick%12===0){candles.push({...candle});if(candles.length>40)candles.shift();candle={open:price,high:price,low:price,close:price}}positions.slice().forEach(p=>{if(p.side==='BUY'&&(price<=p.sl||price>=p.tp))close(p,price<=p.sl?p.sl:p.tp);if(p.side==='SELL'&&(price>=p.sl||price<=p.tp))close(p,price>=p.sl?p.sl:p.tp)});if(running&&!paused&&$('auto').value==='yes'&&tick%4===0&&positions.length<Number($('max').value)){let s=mode==='buy'?'BUY':mode==='sell'?'SELL':mode==='candle'?(candle.close>=candle.open?'BUY':'SELL'):(Math.random()>.5?'BUY':'SELL'),lot=Math.min(1,Math.max(.01,Number($('lot').value)||.05)),sl=Math.max(.5,Number($('sl').value)||3),tp=Math.max(.5,Number($('tp').value)||5);positions.push({side:s,entry:price,sl:price+(s==='BUY'?-sl:sl),tp:price+(s==='BUY'?tp:-tp),lot})}render()}
+function start(){if(running&&!paused)return;running=true;paused=false;$('state').textContent='● SIMULATOR RUNNING';$('start').disabled=true;$('pause').disabled=false;$('pause').textContent='Ⅱ Pause';clearInterval(timer);timer=setInterval(step,Number($('speed').value)*1000)}
+function pause(){if(!running)return;paused=!paused;clearInterval(timer);if(paused){$('state').textContent='● SIMULATOR PAUSED';$('pause').textContent='▶ Resume'}else start()}
+function stop(){clearInterval(timer);running=false;paused=false;positions.slice().forEach(p=>close(p,price));$('state').textContent='● SIMULATOR STOPPED';$('start').disabled=false;$('pause').disabled=true;$('pause').textContent='Ⅱ Pause';render()}
+function reset(){stop();price=base=2650;balance=10000;positions=[];history=[];tick=0;candles=[];for(let i=0;i<35;i++){let p=price+(Math.random()-.5)*3;candles.push({open:p,close:p+(Math.random()-.5)*2,high:p+1,low:p-1})}candle={open:price,high:price,low:price,close:price};render()}
+$('start').onclick=start;$('pause').onclick=pause;$('stop').onclick=stop;$('reset').onclick=reset;$('broker').onchange=brokerInfo;$('environment').onchange=brokerInfo;$('connect').onclick=()=>{brokerInfo();alert('Integration check only. No broker session opened.')};$('disconnect').onclick=()=>{$('broker').value='none';brokerInfo()};document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(z=>z.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode});
+let remoteTimer=null, remoteToken="";
+const money=(v)=>'$'+Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function clearRemote(){
+  if(remoteTimer) clearInterval(remoteTimer);
+  remoteTimer=null; remoteToken="";
+  $('readToken').value='';
+  $('remoteStatus').textContent='DISCONNECTED';
+  $('remoteStatus').style.color='#f3c66d';
+  ['mt5Bid','mt5Ask','mt5Spread','mt5Balance','mt5Equity','mt5Profit'].forEach(id=>$(id).textContent='—');
+  $('mt5Broker').textContent='Broker: not connected';
+  $('mt5Updated').textContent='No snapshot';
+  $('mt5Positions').innerHTML='<tr><td colspan="5">No MT5 data</td></tr>';
+}
+async function pollRemote(){
+  const baseUrl=$('apiUrl').value.trim().replace(/\/+$/,'');
+  if(!baseUrl || !remoteToken) return;
+  try{
+    const r=await fetch(baseUrl+'/api/mt5/snapshot',{headers:{'Authorization':'Bearer '+remoteToken},cache:'no-store'});
+    if(!r.ok) throw new Error(r.status===401?'Access denied: check read token':('API error '+r.status));
+    const d=await r.json();
+    if(!d.connected){$('remoteStatus').textContent='WAITING FOR MT5';return;}
+    if(d.account_mode!=='DEMO') throw new Error('Safety lock: non-demo snapshot rejected');
+    $('remoteStatus').textContent='DEMO FEED LIVE';$('remoteStatus').style.color='#70e0b8';
+    $('mt5Bid').textContent=Number(d.bid).toFixed(2);
+    $('mt5Ask').textContent=Number(d.ask).toFixed(2);
+    $('mt5Spread').textContent=Number(d.spread_points).toFixed(1);
+    $('mt5Balance').textContent=money(d.balance);
+    $('mt5Equity').textContent=money(d.equity);
+    $('mt5Profit').textContent=money(d.profit);
+    $('mt5Broker').textContent='Broker: '+(d.broker||'MT5')+' • '+(d.broker_symbol||'XAUUSD')+' • Demo';
+    $('mt5Updated').textContent='Updated '+new Date(d.observed_at).toLocaleTimeString();
+    const ps=Array.isArray(d.positions)?d.positions:[];
+    $('mt5Positions').innerHTML=ps.map(p=>`<tr><td>${p.type||'—'}</td><td>${Number(p.volume||0).toFixed(2)}</td><td>${Number(p.price_open||0).toFixed(2)}</td><td>${Number(p.price_current||0).toFixed(2)}</td><td class="${Number(p.profit||0)>=0?'pos':'neg'}">${money(p.profit)}</td></tr>`).join('')||'<tr><td colspan="5">No open XAUUSD positions</td></tr>';
+  }catch(e){
+    $('remoteStatus').textContent='CONNECTION ERROR';$('remoteStatus').style.color='#f16e78';
+    $('mt5Updated').textContent=e.message;
+  }
+}
+$('remoteConnect').onclick=()=>{
+  const u=$('apiUrl').value.trim();
+  if(!/^https:\/\//i.test(u) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(u)){
+    alert('Use an HTTPS backend URL. HTTP is allowed only for localhost testing.');return;
+  }
+  remoteToken=$('readToken').value.trim();
+  if(!remoteToken){alert('Enter the read-only access token.');return;}
+  if(remoteTimer)clearInterval(remoteTimer);
+  pollRemote();remoteTimer=setInterval(pollRemote,3000);
+};
+$('remoteDisconnect').onclick=clearRemote;
+
+$('speed').onchange=()=>{if(running&&!paused){clearInterval(timer);timer=setInterval(step,Number($('speed').value)*1000)}};setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString(),1000);brokerInfo();render();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))})();
+</script></body></html>
